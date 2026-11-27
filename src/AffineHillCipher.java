@@ -6,20 +6,24 @@ import java.io.File;
 import java.io.PrintWriter;
 import java.io.IOException;
 
-public class src {
+public class AffineHillCipher {
     public static void main(String[] args) throws Exception {
-            Input input = Input.read("input.txt");
+            // Usage: java AffineHillCipher [inputFile] [outputFile]  (defaults: input.txt, output.txt)
+            String inputPath = args.length > 0 ? args[0] : "input.txt";
+            String outputPath = args.length > 1 ? args[1] : "output.txt";
+
+            Input input = Input.read(inputPath);
             RecoveredKey key = Cryptanalysis.recoverKey(input.givenPlaintext, input.givenCiphertext);
 
             String encrypted = Cipher.encrypt(input.newPlaintext, key);
             String decrypted = Cipher.decrypt(encrypted, key);
 
-            write(key, encrypted, decrypted);
+            write(outputPath, key, encrypted, decrypted);
     }
 
-    private static void write(RecoveredKey key, String encrypted, String decrypted) throws IOException {
+    private static void write(String outputPath, RecoveredKey key, String encrypted, String decrypted) throws IOException {
 
-        PrintWriter output = new PrintWriter("output.txt");
+        PrintWriter output = new PrintWriter(outputPath);
 
         output.println("Key: n = " + key.blockSize + ", K = " + Arrays.deepToString(key.matrix) + ", B = " + Arrays.toString(key.shift));
 

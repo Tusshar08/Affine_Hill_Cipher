@@ -1,0 +1,16 @@
+# Build output
+*.class
+out/
+
+# Local scratch files
+/input.txt
+/output.txt
+
+# Editable report source (the PDF in docs/ is the published version)
+*.docx
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
