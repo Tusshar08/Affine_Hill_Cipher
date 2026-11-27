@@ -2,6 +2,9 @@
 *.class
 out/
 
+# Course material (not redistributable)
+.course/
+
 # Local scratch files
 /input.txt
 /output.txt
