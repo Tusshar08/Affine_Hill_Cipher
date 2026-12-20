@@ -2,8 +2,6 @@
 
 A Java implementation of a **known-plaintext attack on the affine Hill cipher**. Given one plaintext/ciphertext pair, the program recovers the block size `n`, the key matrix `K` and the shift vector `B`, then uses the recovered key to encrypt and decrypt a new message.
 
-> Assignment 1 for *Cryptography and Cryptanalysis* (SIL7159), IIT Delhi.
-
 ## The cipher
 
 The affine Hill cipher encrypts each block of `n` letters (A=0 … Z=25) as
